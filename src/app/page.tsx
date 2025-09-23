@@ -10,6 +10,7 @@ import { Separator } from '@/components/ui/separator';
 import { ModeToggle } from '@/components/mode-toggle';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LeetCodeChart } from '@/components/leetcode-chart';
+import { ResearchProfile } from '@/components/research-profile';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { useEffect, useState } from 'react';
 
@@ -59,6 +60,19 @@ const IIITLogo = ({ className }: { className?: string }) => (
 );
 
 const workExperience = [
+  {
+    company: "Kelly Technologies",
+    role: "Software Engineer I",
+    period: "July 2025 – Present",
+    location: "Noida, Uttar Pradesh",
+    logo: KellyTechnologiesLogo,
+    isLive: true,
+    responsibilities: [
+      "Accelerated order-processing throughput by 40% using multithreaded worker pools for the digital goods platform.",
+      "Designed a robust order-fulfillment flow integrated with vendors and payments team, ensuring 99% reliability in production.",
+      "Strengthened api security by developing a middleware library blocking XSS/SQL injection, adopted across 4 critical teams (Auth, Payments, KYC, Users, Digital Goods).",
+    ],
+  },
   {
     company: "Kelly Technologies",
     role: "SDE - Software Developer Intern",
@@ -133,8 +147,6 @@ const technicalSkills = {
 };
 
 const achievements = [
-  { icon: FileText, text: "Published \"Communication-Efficient Federated Learning for Real-time Applications in Edge Networks\"." },
-  { icon: FileText, text: "Published \"Enhancing Edge-based Cardiovascular Diagnosis through Federated Learning and loT\"." },
   { icon: Trophy, text: "Won First Prize at MUJ HackX Hackathon (Oct 2023) for an Al-powered dermatoscope app." },
   { icon: Zap, text: "Solved over 600 DSA problems, earning 8 badges and a LeetCode Knight with max rating of 1,965 (Top 3%)." },
   { icon: Award, text: "Secured First Place in a competitive coding event on HackerRank, demonstrating strong algorithmic skills." },
@@ -372,30 +384,6 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Current Position Highlight */}
-      <div className="mb-8 sm:mb-12">
-        <Card className="!bg-gradient-to-r from-muted/20 to-muted/10 border-muted-foreground/20 backdrop-blur-sm relative overflow-hidden">
-          <div className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 opacity-15 pointer-events-none z-0">
-            <KellyTechnologiesLogo className="w-12 h-12 sm:w-16 sm:h-16" />
-          </div>
-          <CardContent className="relative z-10 p-3 sm:p-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <Badge variant="secondary" className="bg-muted-foreground text-background text-xs self-start">Live</Badge>
-                <div>
-                  <h3 className="font-semibold text-base sm:text-lg">Software Engineer</h3>
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
-                    <span>Kelly Technologies</span>
-                    <span className="flex items-center gap-1"><MapPin className="w-3 h-3" />Noida, UP</span>
-                    <span className="flex items-center gap-1"><Calendar className="w-3 h-3" />Jul 2025 - Present</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
       <main className="space-y-8 sm:space-y-12">
         <Section title="Work Experience" icon={<Briefcase className="w-6 h-6 sm:w-7 sm:h-7 text-foreground" />}>
           <div className="space-y-6 sm:space-y-8">
@@ -409,7 +397,14 @@ export default function Home() {
                   </div>
                   
                   <CardHeader className="relative z-10 p-3 sm:p-6">
-                    <CardTitle className="font-headline text-base sm:text-lg">{exp.role}</CardTitle>
+                    <div className="flex items-start justify-between gap-2">
+                      <CardTitle className="font-headline text-base sm:text-lg">{exp.role}</CardTitle>
+                      {exp.isLive && (
+                        <Badge variant="secondary" className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 text-xs font-medium px-2 py-1">
+                          Live
+                        </Badge>
+                      )}
+                    </div>
                     <div className="flex flex-col sm:flex-row flex-wrap gap-1 sm:gap-x-4 sm:gap-y-1 items-start sm:items-center text-xs sm:text-sm text-muted-foreground">
                       <span>{exp.company}</span>
                       <span className="flex items-center gap-1.5"><MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5" />{exp.location}</span>
@@ -504,6 +499,10 @@ export default function Home() {
               <LeetCodeChart />
             </CardContent>
           </Card>
+                </Section>
+
+        <Section title="Research Profile" icon={<BrainCircuit className="w-6 h-6 sm:w-7 sm:h-7 text-foreground" />}>
+          <ResearchProfile googleScholarUrl={personalInfo.googleScholar} />
         </Section>
 
         <Section title="Achievements" icon={<Trophy className="w-6 h-6 sm:w-7 sm:h-7 text-foreground" />}>
