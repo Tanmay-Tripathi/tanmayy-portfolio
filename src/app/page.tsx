@@ -19,7 +19,7 @@ const personalInfo = {
   title: "Software Engineer",
   email: "iamtanmay.0101@gmail.com",
   phone: "+91 12345 67890",
-  location: "Lucknow, India",
+  location: "Noida, India",
   linkedin: "https://www.linkedin.com/in/tripathitanmay/",
   github: "https://github.com/Tanmay-Tripathi",
   cvLink: "/assets/TanmayTripathi_SW_Early_Role.pdf",
