@@ -18,11 +18,11 @@ const personalInfo = {
   name: "Tanmay Tripathi",
   title: "Software Engineer",
   email: "iamtanmay.0101@gmail.com",
-  phone: "+91 12345 67890",
+  phone: "+91 91707 70361",
   location: "Noida, India",
   linkedin: "https://www.linkedin.com/in/tripathitanmay/",
   github: "https://github.com/Tanmay-Tripathi",
-  cvLink: "/assets/TanmayTripathi_SW_Early_Role.pdf",
+  cvLink: "/assets/TanmayTripathi_Software_Engineer_Resume.pdf",
   googleScholar: "https://scholar.google.com/citations?hl=en&user=TXgAG3IAAAAJ",
   leetcode: "https://leetcode.com/u/TripathiTanmay/",
 };
@@ -59,31 +59,47 @@ const IIITLogo = ({ className }: { className?: string }) => (
     />
 );
 
-const workExperience = [
+type WorkExperience = {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  logo?: ({ className }: { className?: string }) => React.ReactElement;
+  isLive?: boolean;
+  workstreams?: { name: string; highlights: string[] }[];
+  responsibilities?: string[];
+};
+
+const workExperience: WorkExperience[] = [
   {
     company: "Kelly Technologies",
     role: "Software Engineer I",
-    period: "July 2025 – Present",
+    period: "February 2025 – Present",
     location: "Noida, Uttar Pradesh",
     logo: KellyTechnologiesLogo,
     isLive: true,
-    responsibilities: [
-      "Accelerated order-processing throughput by 40% using multithreaded worker pools for the digital goods platform.",
-      "Designed a robust order-fulfillment flow integrated with vendors and payments team, ensuring 99% reliability in production.",
-      "Strengthened api security by developing a middleware library blocking XSS/SQL injection, adopted across 4 critical teams (Auth, Payments, KYC, Users, Digital Goods).",
-    ],
-  },
-  {
-    company: "Kelly Technologies",
-    role: "SDE - Software Developer Intern",
-    period: "Feb 2025 - Jun 2025",
-    location: "Noida, Uttar Pradesh",
-    logo: KellyTechnologiesLogo,
-    responsibilities: [
-      "Reduced transaction processing time by 30% and improved accuracy across 10K+ daily records by developing reconciliation logic using Go and AWS Lambda.",
-      "Enhanced system performance, scalability by building modular OOP-based REST APIs for backoffice and mobile apps.",
-      "Enabled real-time analytics, production-grade reporting by integrating Adobe analytics into digital goods microservices.",
-      "Boosted throughput by 40% and reduced server load by implementing asynchronous processing with AWS SQS/SNS and Multithreading.",
+    workstreams: [
+      {
+        name: "AML — Compliance Suite",
+        highlights: [
+          "Delivered a full compliance suite with 91 APIs — name screening, transaction monitoring alert ingestion, alert lifecycle and case management — in 5 months.",
+          "Built a name screening engine from scratch using RapidFuzz fuzzy matching and weighted multi-attribute scoring in Python and MongoDB Atlas.",
+          "Cut real-time name screening API latency by 87%+ (9s → 1.2s) through algorithm optimization, system architecture, and fine-tuned MongoDB Atlas configuration.",
+          "Redesigned customer rescreening into a parallel SQS packet-worker pipeline and tuned MongoDB using real-time disk throughput, page-fault and connection-pool analysis — cutting per-customer screening time nearly 2,839x (21.6s → 7.6ms) while scaling to 200K+ customers per run.",
+          "Built a centralized knowledge graph across all Python + Go microservices by statically parsing each service to its AST, mapping code entities, relationships and cross-service calls into one queryable graph.",
+          "Cut cross-service impact analysis by 77% cost and 5× latency by exposing the knowledge graph to an LLM via MCP for plain-English queries grounded in real code.",
+        ],
+      },
+      {
+        name: "Digital Goods — Marketplace",
+        highlights: [
+          "Delivered 75+ backend APIs in Go, Postgres and Redis to launch the Digital Goods marketplace, integrating 200+ billers on a platform architected to scale to 500K users and $1M GTV in year one.",
+          "Shipped the backend for a consumer MVP across 12+ user flows in under 3 months, powering a milestone that helped secure $3M+ in funding.",
+          "Built a fault-tolerant, event-driven order-fulfillment flow with AWS SNS/SQS, integrating vendor and payments systems.",
+          "Automated vendor-company reconciliation in Go + AWS Lambda across 10,000+ transactions.",
+          "Strengthened API security with a middleware library blocking XSS/SQL injection, adopted across 5 critical teams (Auth, Payments, KYC, Users, Digital Goods).",
+        ],
+      },
     ],
   },
   {
@@ -110,7 +126,28 @@ const workExperience = [
   },
 ];
 
-const projects = [
+type Project = {
+  name: string;
+  description: string;
+  link: string;
+  tags: string[];
+  featured?: boolean;
+  highlights?: string[];
+};
+
+const projects: Project[] = [
+  {
+    name: "We-Wright — Autonomous Coding Agent",
+    description: "An AI agent that autonomously plans and ships code across 3 microservices via a 5-phase workflow (Discover, Implement, Verify, Ship) with a human-approval gate.",
+    link: personalInfo.github,
+    featured: true,
+    highlights: [
+      "Built on the Claude Agent SDK with 29 MCP tools, Pydantic contracts and per-run Git worktree sandboxing as guardrails.",
+      "Cut LLM cost 30% and returns cross-service impact analysis in under 90s using GraphRAG over a 7.5K-node Neo4j knowledge graph with model-tier routing and prompt-cache-aware context engineering.",
+      "Improved follow-up answer accuracy with semantic retrieval — conversation turns embedded via the E5 model and ranked by cosine similarity to surface the top-5 relevant exchanges as grounding context.",
+    ],
+    tags: ["Python", "Claude Agent SDK", "FastAPI", "React", "Docker", "Neo4j", "GraphRAG", "MCP"],
+  },
   {
     name: "Kidney Disease Detection",
     description: "Attained 70% accuracy in tumor classification by designing a VGG16-based ML pipeline. Deployed a Flask web app with CI/CD using Docker, GitHub Actions, and AWS infrastructure.",
@@ -135,23 +172,23 @@ const education = {
   institution: "Manipal Institute of Technology",
   degree: "B.Tech in Computer Science & Artificial Intelligence",
   period: "2021 - 2025",
-  cgpa: "9.2/10.0",
+  cgpa: "9.22/10.0",
 };
 
 const technicalSkills = {
   "Programming Languages & Concepts": ["Java", "C++", "Python", "Golang", "Object-Oriented Programming"],
-  "Frameworks & Libraries": ["Spring Boot", "Machine Learning", "Natural Language Processing (NLP)", "Artificial Intelligence"],
-  "Tools & Technologies": ["Linux(Ubuntu)", "AWS", "Docker", "Git", "GitHub", "SQL", "Raspberry Pi", "Postgresql"],
-  "Development Methodologies & Practices": ["Agile", "Troubleshooting/Debugging", "Microservice"],
+  "Frameworks & Libraries": ["Spring Boot", "Machine Learning", "Natural Language Processing (NLP)", "LangChain", "Agentic AI"],
+  "Tools & Technologies": ["Linux(Ubuntu)", "AWS", "Docker", "Git", "GitHub", "SQL", "Postgresql", "MongoDB", "Redis", "Neo4j", "MCP", "RAG", "Raspberry Pi"],
+  "Development Methodologies & Practices": ["Agile", "Troubleshooting/Debugging", "Microservice", "Distributed Systems"],
   "Courses": ["Data Structures and Algorithm", "Operating System", "Relational Database", "Software Design", "Deep Learning"],
 };
 
 const achievements = [
   { icon: Trophy, text: "Won First Prize at MUJ HackX Hackathon (Oct 2023) for an Al-powered dermatoscope app." },
-  { icon: Zap, text: "Solved over 600 DSA problems, earning 8 badges and a LeetCode Knight with max rating of 1,965 (Top 3%)." },
+  { icon: Zap, text: "Solved over 750 DSA problems, earning 8 badges and a LeetCode Knight with max rating of 1,965 (Top 3%)." },
+  { icon: Star, text: "Achieved global ranks of 71 (Weekly Contest 438) and 842 (Biweekly Contest 145) in LeetCode contests." },
   { icon: Award, text: "Secured First Place in a competitive coding event on HackerRank, demonstrating strong algorithmic skills." },
   { icon: GraduationCap, text: "Consistently awarded the Dean's List excellence Award for three years (2nd to 4th year) as Branch Topper." },
-  { icon: Star, text: "Achieved a global rank of 842 at LeetCode Biweekly Contest 145." },
 ];
 
 const Section = ({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode; }) => (
@@ -411,10 +448,20 @@ export default function Home() {
                       <span className="flex items-center gap-1.5"><Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5" />{exp.period}</span>
                     </div>
                   </CardHeader>
-                  <CardContent className="relative z-10 p-3 sm:p-6 pt-0">
-                    <ul className="list-disc pl-4 sm:pl-5 space-y-1 sm:space-y-2 text-sm sm:text-base text-muted-foreground">
-                      {exp.responsibilities.map((resp, i) => <li key={i}>{resp}</li>)}
-                    </ul>
+                  <CardContent className="relative z-10 p-3 sm:p-6 pt-0 space-y-4 sm:space-y-5">
+                    {exp.workstreams?.map((ws, wi) => (
+                      <div key={wi} className="space-y-1.5 sm:space-y-2">
+                        <h4 className="font-semibold font-headline text-sm sm:text-base text-foreground">{ws.name}</h4>
+                        <ul className="list-disc pl-4 sm:pl-5 space-y-1 sm:space-y-2 text-sm sm:text-base text-muted-foreground">
+                          {ws.highlights.map((item, i) => <li key={i}>{item}</li>)}
+                        </ul>
+                      </div>
+                    ))}
+                    {exp.responsibilities && (
+                      <ul className="list-disc pl-4 sm:pl-5 space-y-1 sm:space-y-2 text-sm sm:text-base text-muted-foreground">
+                        {exp.responsibilities.map((resp, i) => <li key={i}>{resp}</li>)}
+                      </ul>
+                    )}
                   </CardContent>
                 </Card>
               </div>
@@ -425,15 +472,25 @@ export default function Home() {
         <Section title="Projects" icon={<Zap className="w-6 h-6 sm:w-7 sm:h-7 text-foreground" />}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {projects.map((proj, index) => (
-              <Card key={index} className="flex flex-col !bg-card/60 backdrop-blur-sm">
+              <Card key={index} className={`flex flex-col !bg-card/60 backdrop-blur-sm ${proj.featured ? 'md:col-span-2' : ''}`}>
                 <CardHeader className="p-3 sm:p-6">
                   <div className="flex justify-between items-start gap-2">
-                    <CardTitle className="font-headline text-base sm:text-lg">{proj.name}</CardTitle>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <CardTitle className="font-headline text-base sm:text-lg">{proj.name}</CardTitle>
+                      {proj.featured && (
+                        <Badge variant="secondary" className="text-xs font-medium">Featured</Badge>
+                      )}
+                    </div>
                     <a href={proj.link} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
                       <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5" />
                     </a>
                   </div>
                   <CardDescription className="text-xs sm:text-sm">{proj.description}</CardDescription>
+                  {proj.highlights && (
+                    <ul className="list-disc pl-4 sm:pl-5 space-y-1 pt-1 text-xs sm:text-sm text-muted-foreground">
+                      {proj.highlights.map((item, i) => <li key={i}>{item}</li>)}
+                    </ul>
+                  )}
                 </CardHeader>
                 <CardContent className="flex-grow flex items-end p-3 sm:p-6 pt-0">
                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
