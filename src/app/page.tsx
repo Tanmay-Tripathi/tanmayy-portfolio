@@ -139,7 +139,7 @@ const projects: Project[] = [
   {
     name: "We-Wright — Autonomous Coding Agent",
     description: "An AI agent that autonomously plans and ships code across 3 microservices via a 5-phase workflow (Discover, Implement, Verify, Ship) with a human-approval gate.",
-    link: personalInfo.github,
+    link: "https://drive.google.com/file/d/1Xs8j566q1-nsztfn_0NMIztHazDa9Me5/view?usp=sharing",
     featured: true,
     highlights: [
       "Built on the Claude Agent SDK with 29 MCP tools, Pydantic contracts and per-run Git worktree sandboxing as guardrails.",
